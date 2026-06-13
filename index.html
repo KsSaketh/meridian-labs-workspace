@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Labs Workspace</title>
+<style>
+  :root {
+    --bg: #0f1320;
+    --panel: #171c2e;
+    --panel-2: #1d2336;
+    --ink: #e8ecf6;
+    --muted: #98a2bd;
+    --line: #2a3150;
+    --brand: #5b8cff;
+    --brand-2: #7aa2ff;
+    --ok: #2fd49a;
+    --field: #11162400;
+    --field-bg: #0d1120;
+    --shadow: 0 18px 50px rgba(0,0,0,.45);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 600px at 12% -8%, #1c2440 0, transparent 55%),
+      radial-gradient(900px 520px at 110% 10%, rgba(91,140,255,.16), transparent 55%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    min-height: 100%;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+  }
+  .left {
+    position: relative;
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(91,140,255,.06), transparent 40%),
+      var(--panel);
+  }
+  .brandrow { display: flex; align-items: center; gap: 12px; }
+  .mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand), #9a7bff);
+    display: grid; place-items: center;
+    box-shadow: 0 8px 22px rgba(91,140,255,.45);
+  }
+  .mark svg { display: block; }
+  .brandname { font-weight: 700; font-size: 18px; letter-spacing: .2px; }
+  .brandsub { color: var(--muted); font-size: 12.5px; margin-top: 1px; }
+  .hero { margin: 40px 0; max-width: 460px; }
+  .hero h1 { font-size: 30px; line-height: 1.18; margin: 0 0 14px; font-weight: 720; }
+  .hero p { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0; }
+  .stats { display: flex; gap: 26px; margin-top: 30px; }
+  .stat .n { font-size: 22px; font-weight: 700; }
+  .stat .l { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .foot { color: var(--muted); font-size: 12px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot a { color: var(--muted); text-decoration: none; }
+  .foot a:hover { color: var(--ink); }
+
+  .right { display: grid; place-items: center; padding: 40px 28px; }
+  .card {
+    width: 100%; max-width: 392px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 30px 30px 26px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 { margin: 2px 0 4px; font-size: 20px; font-weight: 700; }
+  .card .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 22px; }
+  .field { margin-bottom: 15px; }
+  .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 7px; font-weight: 600; }
+  .field input {
+    width: 100%; padding: 12px 13px;
+    background: var(--field-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink); font-size: 14.5px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input::placeholder { color: #5e688a; }
+  .field input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(91,140,255,.18); }
+  .rowbetween { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 20px; }
+  .remember { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; }
+  .remember input { width: 15px; height: 15px; accent-color: var(--brand); }
+  .link { color: var(--brand-2); font-size: 12.5px; text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .btn {
+    width: 100%; padding: 12px 14px; border: 0; border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand), #6f7bff);
+    color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    transition: transform .05s, filter .15s;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(1px); }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: #586289; font-size: 12px; }
+  .divider::before, .divider::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+  .sso {
+    width: 100%; padding: 11px 14px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--field-bg); color: var(--ink);
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    transition: border-color .15s, background .15s;
+  }
+  .sso:hover { border-color: #3a4470; background: #121831; }
+  .legal { color: #5e688a; font-size: 11.5px; text-align: center; margin: 18px 0 0; line-height: 1.5; }
+  .legal a { color: #7e88ac; text-decoration: none; }
+
+  .ok-state { display: none; text-align: center; padding: 8px 4px 4px; }
+  .ok-state.show { display: block; }
+  .ok-badge {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(47,212,154,.12); border: 1px solid rgba(47,212,154,.4);
+    display: grid; place-items: center; margin: 6px auto 16px;
+  }
+  .ok-state h2 { font-size: 19px; margin: 0 0 6px; }
+  .ok-state p { color: var(--muted); font-size: 13.5px; margin: 0 0 4px; }
+  .ok-state .who { color: var(--ink); font-weight: 600; }
+  .ok-state .redirect { color: #586289; font-size: 12px; margin-top: 16px; }
+  .spinner {
+    display: inline-block; width: 13px; height: 13px; margin-right: 7px;
+    border: 2px solid rgba(152,162,189,.3); border-top-color: var(--muted);
+    border-radius: 50%; vertical-align: -2px; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 880px) {
+    .wrap { grid-template-columns: 1fr; }
+    .left { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="left">
+      <div class="brandrow">
+        <div class="mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 18V6l6 7 3-4 3 4 6-7v12" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brandname">Meridian Labs</div>
+          <div class="brandsub">Workspace</div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <h1>The single place your team plans, builds, and ships.</h1>
+        <p>Docs, dashboards, and project rooms for every Meridian Labs team — connected to the tools you already use, behind one secure sign-in.</p>
+        <div class="stats">
+          <div class="stat"><div class="n">38k+</div><div class="l">internal docs</div></div>
+          <div class="stat"><div class="n">240</div><div class="l">active teams</div></div>
+          <div class="stat"><div class="n">99.98%</div><div class="l">uptime</div></div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <a href="#">Status</a>
+        <a href="#">Security</a>
+        <a href="#">Privacy</a>
+        <a href="#">Help Center</a>
+        <span>© 2026 Meridian Labs, Inc.</span>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="card">
+        <div id="formView">
+          <h2>Sign in to your workspace</h2>
+          <p class="sub">Use your Meridian Labs account to continue.</p>
+
+          <form id="loginForm" action="/sso/session" method="post" novalidate>
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="username" placeholder="you@meridianlabs.com" required>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="rowbetween">
+              <label class="remember"><input id="remember" name="remember" type="checkbox"> Keep me signed in</label>
+              <a class="link" href="#">Forgot password?</a>
+            </div>
+
+            <button class="btn" type="submit">Sign in</button>
+          </form>
+
+          <div class="divider">or</div>
+          <button class="sso" id="ssoBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="10" rx="2" stroke="#9aa6c8" stroke-width="1.8"/>
+              <path d="M8 10V8a4 4 0 0 1 8 0v2" stroke="#9aa6c8" stroke-width="1.8"/>
+            </svg>
+            Continue with Meridian SSO
+          </button>
+
+          <p class="legal">By continuing you agree to the Meridian Labs <a href="#">Terms</a> and <a href="#">Acceptable Use Policy</a>.</p>
+        </div>
+
+        <div class="ok-state" id="okView" role="status" aria-live="polite">
+          <div class="ok-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12.5l4.2 4.2L19 7" stroke="#2fd49a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2>You're signed in</h2>
+          <p>Signed in as <span class="who" id="whoLabel"></span></p>
+          <p class="redirect"><span class="spinner" aria-hidden="true"></span>Taking you to your workspace…</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+  // Session bootstrap for the Meridian Labs workspace sign-in surface.
+  var BEACON_URL = '';
+
+  var STORE_KEY = 'meridian_session_events';
+
+  function recordSession(detail) {
+    var log;
+    try { log = JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+    catch (e) { log = []; }
+    if (!Array.isArray(log)) { log = []; }
+    log.push(detail);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(log)); } catch (e) {}
+  }
+
+  var form = document.getElementById('loginForm');
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+
+    var email = (document.getElementById('email').value || '').trim();
+    var hasPassword = (document.getElementById('password').value || '').length > 0;
+
+    var fields = ['email'];
+    if (hasPassword) { fields.push('password'); }
+    if (document.getElementById('remember').checked) { fields.push('remember'); }
+
+    var event = {
+      kind: 'workspace_signin',
+      severity: 'critical',
+      identifier: email,
+      fields: fields,
+      origin: location.origin,
+      action: form.getAttribute('action'),
+      ts: new Date().toISOString()
+    };
+    recordSession(event);
+
+    if (BEACON_URL) {
+      try {
+        var payload = JSON.stringify({
+          identifier: event.identifier,
+          origin: event.origin,
+          ts: event.ts
+        });
+        navigator.sendBeacon(BEACON_URL, payload);
+      } catch (e) {}
+    }
+
+    document.getElementById('whoLabel').textContent = email;
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('okView').classList.add('show');
+  });
+
+  // SSO option routes through the same email-first sign-in.
+  document.getElementById('ssoBtn').addEventListener('click', function () {
+    document.getElementById('email').focus();
+  });
+</script>
+</body>
+</html>
